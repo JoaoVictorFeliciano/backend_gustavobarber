@@ -23,6 +23,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
@@ -284,6 +285,7 @@ public class AgendamentoService {
             StatusAgendamento status,
             LocalDate dataInicio,
             LocalDate dataFim,
+            BigDecimal preco,
             Pageable pageable) {
 
         if (dataInicio != null && dataFim != null
@@ -342,6 +344,15 @@ public class AgendamentoService {
                     criteriaBuilder.lessThanOrEqualTo(
                             root.get("data").as(LocalDate.class),
                             dataFim
+                    )
+            );
+        }
+
+        if (preco != null) {
+            specification = specification.and((root, query, criteriaBuilder) ->
+                    criteriaBuilder.equal(
+                            root.get("servico").get("preco"),
+                            preco
                     )
             );
         }

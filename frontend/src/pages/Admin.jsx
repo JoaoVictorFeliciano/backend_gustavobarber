@@ -27,6 +27,7 @@ function Admin() {
     const [filtroStatus, setFiltroStatus] = useState('TODOS')
     const [pesquisa, setPesquisa] = useState('')
     const [filtroPeriodo, setFiltroPeriodo] = useState('TODOS')
+    const [filtroPreco, setFiltroPreco] = useState('TODOS')
     const [dataInicio, setDataInicio] = useState('')
     const [dataFim, setDataFim] = useState('')
 
@@ -98,6 +99,7 @@ function Admin() {
         const inicioFiltro = sobrescritas.dataInicio ?? dataInicio
         const fimFiltro = sobrescritas.dataFim ?? dataFim
         const statusFiltro = sobrescritas.filtroStatus ?? filtroStatus
+        const precoFiltro = sobrescritas.filtroPreco ?? filtroPreco
         const pesquisaFiltro = sobrescritas.pesquisa ?? pesquisa
         const paginaFiltro = sobrescritas.paginaAtual ?? paginaAtual
 
@@ -118,6 +120,7 @@ function Admin() {
                     tamanho: 10,
                     pesquisa: pesquisaFiltro.trim() || undefined,
                     status: statusFiltro !== 'TODOS' ? statusFiltro : undefined,
+                    preco: precoFiltro !== 'TODOS' ? precoFiltro : undefined,
                     ...periodo
                 }
             })
@@ -451,6 +454,7 @@ function Admin() {
         setFiltroStatus('TODOS')
         setPesquisa('')
         setFiltroPeriodo('TODOS')
+        setFiltroPreco('TODOS')
         setDataInicio('')
         setDataFim('')
         setPaginaAtual(0)
@@ -463,6 +467,7 @@ function Admin() {
         setPesquisa('')
         setFiltroStatus('TODOS')
         setFiltroPeriodo('TODOS')
+        setFiltroPreco('TODOS')
         setDataInicio('')
         setDataFim('')
         setPaginaAtual(0)
@@ -470,6 +475,7 @@ function Admin() {
             pesquisa: '',
             filtroStatus: 'TODOS',
             filtroPeriodo: 'TODOS',
+            filtroPreco: 'TODOS',
             dataInicio: '',
             dataFim: '',
             paginaAtual: 0
@@ -793,6 +799,23 @@ function Admin() {
                                 <option value="HOJE">Hoje</option>
                                 <option value="SEMANA">Esta semana</option>
                                 <option value="PERSONALIZADO">Período personalizado</option>
+                            </select>
+
+                            <select
+                                value={filtroPreco}
+                                onChange={(e) => {
+                                    setFiltroPreco(e.target.value)
+                                    setPaginaAtual(0)
+                                    buscarAgendamentos({
+                                        filtroPreco: e.target.value,
+                                        paginaAtual: 0
+                                    })
+                                }}
+                            >
+                                <option value="TODOS">Todos os preços</option>
+                                <option value="25">Barba — R$ 25</option>
+                                <option value="30">Corte — R$ 30</option>
+                                <option value="50">Completo — R$ 50</option>
                             </select>
 
                         </div>

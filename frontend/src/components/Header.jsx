@@ -1,10 +1,11 @@
 
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import './Header.css'
 
 function Header() {
     const [menuAberto, setMenuAberto] = useState(false)
+    const { pathname } = useLocation()
 
     function fecharMenu() {
         setMenuAberto(false)
@@ -21,13 +22,15 @@ function Header() {
                 <Link to="/servicos" onClick={fecharMenu}>Serviços</Link>
             </nav>
 
-            <Link
-                to="/agendamento"
-                className="header-button"
-                onClick={fecharMenu}
-            >
-                Agendar horário
-            </Link>
+            {pathname !== '/' && (
+                <Link
+                    to="/agendamento"
+                    className="header-button"
+                    onClick={fecharMenu}
+                >
+                    Agendar horário
+                </Link>
+            )}
 
             <button
                 className="menu-toggle"

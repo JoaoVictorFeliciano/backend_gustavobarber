@@ -20,6 +20,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @RestController
@@ -78,6 +79,8 @@ public class AgendamentoController {
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
             LocalDate dataFim,
 
+            @RequestParam(required = false) BigDecimal preco,
+
             @RequestParam(defaultValue = "0") int pagina,
 
             @RequestParam(defaultValue = "10") int tamanho) {
@@ -99,6 +102,7 @@ public class AgendamentoController {
                         status,
                         dataInicio,
                         dataFim,
+                        preco,
                         pageable
                 )
         );

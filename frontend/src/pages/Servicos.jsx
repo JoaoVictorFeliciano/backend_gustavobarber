@@ -6,14 +6,17 @@ function Servicos() {
     const servicos = [
         {
             nome: 'Corte + Sobrancelha',
+            nomeAgendamento: 'Corte',
             descricao: 'Um corte para renovar seu visual.'
         },
         {
             nome: 'Barba',
+            nomeAgendamento: 'Barba',
             descricao: 'Barba e sobrancelha alinhados para um visual completo.'
         },
         {
             nome: 'Completo',
+            nomeAgendamento: 'Completo',
             descricao: 'Corte, barba e sobrancelha em um só atendimento.'
         }
     ]
@@ -32,7 +35,9 @@ function Servicos() {
                         <h2>{servico.nome}</h2>
                         <p>{servico.descricao}</p>
 
-                        <Link to="/agendamento">
+                        <Link
+                            to={`/agendamento?servico=${encodeURIComponent(servico.nomeAgendamento)}`}
+                        >
                             AGENDAR
                         </Link>
                     </article>

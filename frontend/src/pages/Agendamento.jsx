@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import api from '../services/api'
 import './Agendamento.css'
 
@@ -22,6 +23,9 @@ function Agendamento() {
     const [enviando, setEnviando] = useState(false)
     const [erroAgendamento, setErroAgendamento] = useState('')
     const [sucesso, setSucesso] = useState('')
+
+    const [searchParams] = useSearchParams()
+    const servicoSolicitado = searchParams.get('servico')
 
     const hoje = new Date()
     hoje.setHours(0, 0, 0, 0)
@@ -50,6 +54,16 @@ function Agendamento() {
             try {
                 const resposta = await api.get('/api/servicos')
                 setServicos(resposta.data)
+
+                if (servicoSolicitado) {
+                    const servicoEncontrado = resposta.data.find(
+                        (servico) => servico.nome === servicoSolicitado
+                    )
+
+                    if (servicoEncontrado) {
+                        setServicoId(String(servicoEncontrado.id))
+                    }
+                }
             } catch (error) {
                 console.error('Erro ao carregar serviços:', error)
                 setErro('Não foi possível carregar os serviços.')
@@ -59,7 +73,7 @@ function Agendamento() {
         }
 
         carregarServicos()
-    }, [])
+    }, [servicoSolicitado])
 
     useEffect(() => {
         async function carregarHorarios() {
